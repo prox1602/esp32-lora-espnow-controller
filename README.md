@@ -4,8 +4,8 @@
 > The Rev 1.0 handheld transmitter prototype has been assembled and wired to validate ergonomics and core firmware. Development is currently transitioning to **Rev 2.0**, replacing the single-sided perfboard with a custom 2-layer KiCad PCB, adding an **MCP23017** I2C GPIO expander, and fixing LoRa pin routing.
 
 <p align="center">
-  <img src="assets/proto_board_top.jpg" alt="Custom Perfboard Assembly with E28 LoRa Module" width="46%">
-  <img src="assets/proto_internal.jpg" alt="Internal Wiring and ESP32-S3 Inside 3D-Printed Enclosure" width="46%">
+  <img src="assets/proto_board_top.jpg" alt="Custom Perfboard Assembly with E28 LoRa Module" height="260">
+  <img src="assets/proto_internal.jpg" alt="Internal Wiring and ESP32-S3 Inside 3D-Printed Enclosure" height="260">
 </p>
 
 A custom, programmable handheld RC transmitter built around the **ESP32-S3** to control multiple robotics platforms — including my [ESP32-C3 Mini Quadcopter](https://github.com/prox1602/esp32-c3-mini-quadcopter) and wheeled mobile robot — over both **2.4 GHz LoRa** and **ESP-NOW**.
@@ -20,8 +20,8 @@ A custom, programmable handheld RC transmitter built around the **ESP32-S3** to 
 * **Self-Contained Li-Ion Power:** Powered by a single **18650 Li-Ion cell** paired with an integrated USB-C UPS charging and boost converter module and a physical main power toggle switch.
 
 <p align="center">
-  <img src="assets/proto_board_bottom.jpg" alt="Point-to-Point Enameled Copper Wire Routing" width="46%">
-  <img src="assets/proto_lora.jpg" alt="E28-2G4M20S Module and SMA Antenna Feed" width="46%">
+  <img src="assets/proto_board_bottom.jpg" alt="Point-to-Point Enameled Copper Wire Routing" height="260">
+  <img src="assets/proto_lora.jpg" alt="E28-2G4M20S Module and SMA Antenna Feed" height="260">
 </p>
 
 ---
