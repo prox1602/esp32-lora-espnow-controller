@@ -4,8 +4,8 @@
 > The Rev 1.0 handheld transmitter prototype has been assembled and wired to validate ergonomics and core firmware. Development is currently transitioning to **Rev 2.0**, replacing the single-sided perfboard with a custom 2-layer KiCad PCB, adding an **MCP23017** I2C GPIO expander, and fixing LoRa pin routing.
 
 <p align="center">
-  <img src="assets/proto_board_top.jpg" alt="Custom Perfboard Assembly with E28 LoRa Module" width="60%">
-  <img src="assets/proto_internal.jpg" alt="Internal Wiring and ESP32-S3 Inside 3D-Printed Enclosure" width="40%">
+  <img src="assets/proto_board_top.jpg" alt="Custom Perfboard Assembly with E28 LoRa Module" width="56%">
+  <img src="assets/proto_internal.jpg" alt="Internal Wiring and ESP32-S3 Inside 3D-Printed Enclosure" width="36%">
 </p>
 
 A custom, programmable handheld RC transmitter built around the **ESP32-S3** to control multiple robotics platforms — including my [ESP32-C3 Mini Quadcopter](https://github.com/prox1602/esp32-c3-mini-quadcopter) and wheeled mobile robot — over both **2.4 GHz LoRa** and **ESP-NOW**.
