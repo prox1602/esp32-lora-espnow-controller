@@ -8,10 +8,12 @@
 #include "ToggleSwitchesController.h"
 #include "ScreenController.h"
 #include "SystemController.h"
+#include "ExpanderController.h"
 
 
 SystemController systemController;
 MemoryController memoryController;
+ExpanderController expanderController;
 JoystickController joystickController;
 ButtonController buttonsController;
 ToggleSwitchController switchesController;
