@@ -17,7 +17,7 @@ void ScreenController::setup()
 
     //Wire.setPins(PIN_SDA, PIN_SCL);
     Wire.begin(PIN_SDA, PIN_SCL);
-    Wire.setClock(100000); // Wymuszenie stabilnego zegara
+    Wire.setClock(400000); // Wymuszenie stabilnego zegara
 
     if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false))
     {

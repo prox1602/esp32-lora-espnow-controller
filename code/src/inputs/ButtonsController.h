@@ -10,13 +10,15 @@ enum ButtonState
 
 class ButtonController : public IController
 {
-    std::vector<int> ButtonsPINs = {7, 17, 18, 38, 48, 21};
+    std::vector<int> _ButtonsPINs = {0, 1, 2, 3, 4, 5};
 
-    std::vector<ButtonState> ButtonsStates;
 
-    Service<std::vector<ButtonState>>* ButtonsStatesService;
+    std::vector<ButtonState> _ButtonsStates;
 
-    Alarm ButtonAlarm;
+    Service<std::vector<ButtonState>>* _ButtonsStatesService;
+    DataBase<bool>* _ExpanderPinStatesDataBase;
+
+    Alarm _ButtonAlarm;
 
 public:
     ButtonController();

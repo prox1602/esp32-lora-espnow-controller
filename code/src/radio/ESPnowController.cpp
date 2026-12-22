@@ -55,7 +55,7 @@ void ESPnowController::update()
 
 void ESPnowController::transmit(const Package& package)
 {
-    esp_err_t result= esp_now_send(adress, (uint8_t*)&package, sizeof(Package));
+    esp_err_t result = esp_now_send(adress, (uint8_t*)&package, sizeof(Package));
 
     if(result == ESP_OK)
     {

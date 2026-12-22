@@ -4,8 +4,8 @@
 
 class PotentiometerController : public IController
 {
-    int PINLeft = 5;
-    int PINRight = 6;
+    int PINLeft = 6;
+    int PINRight = 7;
 
     int LeftValue;
     int RightValue;
@@ -26,23 +26,24 @@ public:
 
 class EncoderController : public IController
 {
-    int PIN_ENC_DT = 42;
-    int PIN_ENC_CLK = 41;
-    //int PINButton = 47;
-    int PINButton = 45;
+    int _PIN_ENC_DT = 21;
+    int _PIN_ENC_CLK = 36;
+    int _PINButton = 2; //expander pa6
 
-    ButtonState buttonState = ButtonState::Released;
+    ButtonState _buttonState = ButtonState::Released;
 
-    ESP32Encoder encoder;
+    ESP32Encoder _encoder;
 
-    Buffer<ButtonState>* EncoderButtonStateBuffer;
-    Service<int>* EncoderImpulsesService;
+    Buffer<ButtonState>* _EncoderButtonStateBuffer;
+    Service<int>* _EncoderImpulsesService;
+    DataBase<bool>* _ExpanderPinStatesDataBase;
 
-    Alarm encoderAlarm;
+    Alarm _encoderAlarm;
+    Alarm _buttonAlarm;
 
-    bool wasClicked = false;
+    bool _wasClicked = false;
 
-    int oldImpulsesValue = 0;
+    int _oldImpulsesValue = 0;
 
 public:
     EncoderController();
