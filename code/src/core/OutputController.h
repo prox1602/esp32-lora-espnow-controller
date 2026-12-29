@@ -5,6 +5,13 @@
 #include <functional>
 #include "JoysticksController.h"
 
+static constexpr const char* INPUT_NAMES[] = {
+    "NONE", "JOY_LEFT_X", "JOY_LEFT_Y", "JOY_LEFT_B", "JOY_RIGHT_X",
+    "JOY_RIGHT_Y", "JOY_RIGHT_B", "POTENTIOMETR_A", "POTENTIOMETR_B",
+    "SWITCH_A", "SWITCH_B", "BUTTON_1", "BUTTON_2", "BUTTON_3", "BUTTON_4",
+    "BUTTON_5", "BUTTON_6"
+};
+
 enum class InputSource : uint8_t
 {
     NONE = 0,

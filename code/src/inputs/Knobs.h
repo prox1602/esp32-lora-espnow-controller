@@ -27,8 +27,8 @@ public:
 class EncoderController : public IController
 {
     int _PIN_ENC_DT = 21;
-    int _PIN_ENC_CLK = 36;
-    int _PINButton = 2; //expander pa6
+    int _PIN_ENC_CLK = 39;
+    int _PINButton = 6; //expander pa6
 
     ButtonState _buttonState = ButtonState::Released;
 

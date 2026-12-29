@@ -23,7 +23,7 @@ class ScreenController : public IController
 
     std::array<String, 8> lastContent;
 
-    bool isInitialized;
+    bool isInitialized = false;
 public:
     ScreenController();
 

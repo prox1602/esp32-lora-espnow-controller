@@ -17,9 +17,10 @@ void ExpanderController::setup()
 
     _ExpanderPinStatesDataBase->setData(_convertData());
 
-
+    /*
     Wire.begin(_PIN_SDA, _PIN_SCL);
     Wire.setClock(400000);
+    */ // setup Wire przeniesiony do systemController
 
     if(!_mcp.begin_I2C())
     {

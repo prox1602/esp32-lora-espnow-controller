@@ -1,4 +1,5 @@
 #include "MemoryController.h"
+#include <functional>
 
 MemoryController::MemoryController() : IController()
 {
@@ -11,6 +12,22 @@ void MemoryController::setup()
     LogBuffer = DeviceController::getInstance().getBufferOrCreate<String>("Log");
     MixerSettingService = DeviceController::getInstance().getServiceOrCreate<MixerSetting>("MixerSetting");
     Mode = DeviceController::getInstance().getServiceOrCreate<CommunicationMode>("CommunicationMode");
+
+    _SaveModeTrigger = DeviceController::getInstance().getTriggerOrCreate("SaveModeTrigger");
+    _SaveRadioSettingsTrigger = DeviceController::getInstance().getTriggerOrCreate("SaveRadioSettingsTrigger");
+    _SaveMixerSettingsTrigger = DeviceController::getInstance().getTriggerOrCreate("SaveMixerSettingsTrigger"); 
+
+    _SaveModeTrigger->addCallback([this](){
+        this->saveModeSetting();
+    });
+
+    _SaveRadioSettingsTrigger->addCallback([this](){
+        this->saveRadioSetting();
+    });
+
+    _SaveMixerSettingsTrigger->addCallback([this](){
+        this->saveOutputSetting();
+    });
 
     DeviceController::getInstance().getTriggerOrCreate("saveRadioSetting")->addCallback([this]()
     {

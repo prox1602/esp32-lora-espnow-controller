@@ -7,13 +7,15 @@
 
 class RadioController : public IController
 {
-    int PIN_CS;
-    int PIN_MOSI;
-    int PIN_SCK;
-    int PIN_MISO;
-    int PIN_RST;
-    int PIN_DIO1;
-    int PIN_BUSY;
+    int PIN_CS = 10;
+    int PIN_MOSI = 11;
+    int PIN_SCK = 12;
+    int PIN_MISO = 13;
+    int PIN_RST = 14;
+    int PIN_DIO1 = 15;
+    int PIN_BUSY = 16;
+    int PIN_TX_EN = 17;
+    int PIN_RX_EN = 18;
     
     SX1281 radio = new Module(PIN_CS, PIN_DIO1, PIN_RST, PIN_BUSY);
 
@@ -25,6 +27,7 @@ class RadioController : public IController
 
     bool isOn;
 
+    bool isInitialized = false;
 
     RadioSetting currentSetting;
 

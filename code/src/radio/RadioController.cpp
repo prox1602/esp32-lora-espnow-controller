@@ -8,36 +8,42 @@ RadioController::RadioController() : IController(), _TransmitAlarm(20)
 void RadioController::setup() 
 {
     LogBuffer = DeviceController::getInstance().getBufferOrCreate<String>("Log");
+    MessageService = DeviceController::getInstance().getServiceOrCreate<Package>("Message");
+    Mode = DeviceController::getInstance().getServiceOrCreate<CommunicationMode>("CommunicationMode");
+    RadioSettingService = DeviceController::getInstance().getServiceOrCreate<RadioSetting>("RadioSetting");
 
     Serial.begin(115200);
 
     SPI.begin(PIN_SCK, PIN_MISO, PIN_MOSI, PIN_CS);
-
-    MessageService = DeviceController::getInstance().getServiceOrCreate<Package>("Message");
-    Mode = DeviceController::getInstance().getServiceOrCreate<CommunicationMode>("CommunicationMode");
+    radio.setRfSwitchPins(PIN_RX_EN, PIN_TX_EN);
 
     if(Mode->read() == CommunicationMode::Radio)
         isOn = true;
     else isOn = false;
 
-    RadioSettingService = DeviceController::getInstance().getServiceOrCreate<RadioSetting>("RadioSetting");
-  
     currentSetting = RadioSettingService->read();
 
-    int stan = radio.begin(currentSetting.Frequency, currentSetting.bw, currentSetting.sf, 5, currentSetting.Power, 0);
+    Serial.printf("[Radio] Start: f=%.2f bw=%.3f sf=%d pwr=%d BUSY=%d\n",
+                  currentSetting.Frequency, currentSetting.bw,
+                  currentSetting.sf, currentSetting.Power,
+                  digitalRead(PIN_BUSY));
+
+    int stan = radio.begin(currentSetting.Frequency, currentSetting.bw, currentSetting.sf, 5, 
+        RADIOLIB_SX128X_SYNC_WORD_PRIVATE, currentSetting.Power, 12);
 
     if(stan == RADIOLIB_ERR_NONE)
     {
+        isInitialized = true;
         Serial.println("[Radio] Modul gotowy do pracy.");
         LogBuffer->push(String("[Radio] Modul gotowy do pracy."));
     }
     else
     {
+        isInitialized = false;
         Serial.print("[Radio] Blad inicjalizacji! Kod bledu: ");
         Serial.println(stan);
         LogBuffer->push(String("[Radio] Blad inicjalizacji! Kod bladu: " + String(stan)));
-
-        //while(true);
+        return;
     }
 
     if(!isOn)
@@ -58,6 +64,9 @@ void RadioController::transmit(const Package& package)
 
 void RadioController::update()
 {
+    if(!isInitialized)
+        return;
+
     if(currentSetting != RadioSettingService->read())
     {
         if( updateFrequency() &&    updatePower()   &&      updateSF()  &&  updateBW())
@@ -87,21 +96,20 @@ void RadioController::update()
 
 void RadioController::sleepLoRa()
 {
-    radio.sleep();
+    radio.standby();
     Serial.println("[Radio] LoRa uspiona.");
     LogBuffer->push("[Radio] LoRa uspiona.");
 }
 
 void RadioController::wakeUpLoRa()
 {
-    radio.standby();
-    Serial.println("[Radio] LoRa wybudzona.");
-    LogBuffer->push("[Radio] LoRa wybudzona.");
-
-    int stan = radio.begin(currentSetting.Frequency, currentSetting.bw, currentSetting.sf, 5, currentSetting.Power, 0);
+    int stan = radio.standby();
 
     if(stan == RADIOLIB_ERR_NONE)
     {
+            Serial.println("[Radio] LoRa wybudzona.");
+            LogBuffer->push("[Radio] LoRa wybudzona.");
+
             Serial.println("[Radio] Moduł gotowy do pracy.");
             LogBuffer->push(String("[Radio] Moduł gotowy do pracy."));
     }
@@ -111,7 +119,9 @@ void RadioController::wakeUpLoRa()
         Serial.println(stan);
         LogBuffer->push(String("[Radio] Blad inicjalizacji! Kod bledu: " + String(stan)));
 
-        while(true);
+        isOn = false;
+        return;
+        //while(true);
     }
 }
 

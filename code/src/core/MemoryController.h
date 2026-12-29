@@ -13,6 +13,10 @@ class MemoryController : public IController
     Service<MixerSetting>* MixerSettingService;
     Service<CommunicationMode>* Mode;
 
+    Trigger* _SaveModeTrigger;
+    Trigger* _SaveRadioSettingsTrigger;
+    Trigger* _SaveMixerSettingsTrigger;
+
 
     void saveRadioSetting();
     void loadRadioSetting();

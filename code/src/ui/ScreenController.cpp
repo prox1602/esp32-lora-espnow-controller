@@ -9,6 +9,7 @@ ScreenController::ScreenController()
 void ScreenController::setup()
 {
     Serial.println("[OLED] Inicjalizacja ekranu");
+    Serial.flush();
 
     ScreenContentService = DeviceController::getInstance().getServiceOrCreate<std::array<String, 8>>("ScreenContent");
     LogBuffer = DeviceController::getInstance().getBufferOrCreate<String>("Log");
@@ -16,10 +17,11 @@ void ScreenController::setup()
     lastContent = {"", "", "", "", "", "", "", ""};
 
     //Wire.setPins(PIN_SDA, PIN_SCL);
-    Wire.begin(PIN_SDA, PIN_SCL);
-    Wire.setClock(400000); // Wymuszenie stabilnego zegara
+    //Wire.begin(PIN_SDA, PIN_SCL);
+    //Wire.setClock(400000); // Wymuszenie stabilnego zegara
+    //setup wire przeniesiony do systemController !!!!  
 
-    if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false))
+    if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, false, false))
     {
         Serial.println("[OLED] Błąd inicjalizacji ekranu!");
         //LogBuffer->push("[OLED] Błąd inicjalizacji ekranu!");

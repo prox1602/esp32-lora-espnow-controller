@@ -71,7 +71,8 @@ void EncoderController::update()
     {
         long impulses = _encoder.getCount() / 2;
 
-        _EncoderImpulsesService->publish(impulses - _oldImpulsesValue);
+        //_EncoderImpulsesService->publish(impulses - _oldImpulsesValue);
+        _EncoderImpulsesService->publish(impulses);
         _oldImpulsesValue = impulses;
         
         if(_wasClicked)
